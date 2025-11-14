@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Username Generator</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent1:#3b82f6; --accent2:#ef4444; --muted:#98a0b3; --glass: rgba(255,255,255,0.03);
+      --glow1: 0 6px 20px rgba(59,130,246,0.18);
+      --glow2: 0 6px 20px rgba(239,68,68,0.14);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#071023);color:#e6eef8}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px}
+
+    .card{
+      width:100%;max-width:920px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:22px;box-shadow:var(--glow1), inset 0 1px 0 rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);
+      display:grid;grid-template-columns:1fr 360px;gap:18px;backdrop-filter: blur(6px);
+    }
+
+    header{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:var(--glow1),var(--glow2)}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    .controls{display:flex;flex-direction:column;gap:12px}
+    .row{display:flex;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=range]{width:100%}
+
+    .card-right{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,0.03);}
+
+    .box{background:var(--glass);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+
+    .switch{display:flex;align-items:center;gap:10px}
+    .btn{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);cursor:pointer;font-weight:600}
+
+    .primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;box-shadow:var(--glow1),var(--glow2)}
+    .ghost{background:transparent;border:1px dashed rgba(255,255,255,0.06);color:var(--muted)}
+
+    .result{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .username{font-family:monospace;font-size:17px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);flex:1}
+
+    .list{margin-top:12px;display:grid;gap:8px}
+    .pill{padding:8px 10px;border-radius:10px;background:linear-gradient(90deg,rgba(255,255,255,0.01),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:space-between}
+
+    footer{margin-top:14px;color:var(--muted);font-size:13px}
+
+    @media (max-width:920px){.card{grid-template-columns:1fr;}
+      .card-right{order:2}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div>
+        <header>
+          <div class="logo">UN</div>
+          <div>
+            <h1>Username Generator</h1>
+            <p class="lead">Generate clean, cute, or edgy usernames quickly — copy or save favorites.</p>
+          </div>
+        </header>
+
+        <section class="controls" style="margin-top:14px">
+          <div class="box">
+            <div class="row" style="align-items:center;">
+              <div style="flex:1">
+                <label>Style</label>
+                <select id="style" style="width:100%;margin-top:6px;padding:8px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit">
+                  <option value="cute">Cute</option>
+                  <option value="clean">Clean</option>
+                  <option value="gamer">Gamer</option>
+                  <option value="edgy">Edgy</option>
+                  <option value="random">Random</option>
+                </select>
+              </div>
+              <div style="width:120px">
+                <label>Quantity</label>
+                <input id="qty" type="number" min="1" max="20" value="6" style="width:100%;margin-top:6px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit"/>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:10px;align-items:center;">
+              <div style="flex:1">
+                <label>Length</label>
+                <input id="len" type="range" min="4" max="18" value="10"/>
+              </div>
+              <div style="width:80px;text-align:right">
+                <div id="lenVal">10</div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:10px;">
+              <label class="switch"><input id="numbers" type="checkbox"/> Include numbers</label>
+              <label class="switch"><input id="symbols" type="checkbox"/> Include symbols</label>
+              <label class="switch"><input id="underscore" type="checkbox" checked/> Use underscore</label>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn primary" id="generate">Generate</button>
+              <button class="btn ghost" id="shuffle">Shuffle</button>
+              <button class="btn ghost" id="clear">Clear</button>
+            </div>
+          </div>
+
+          <div class="list" id="results"></div>
+        </section>
+      </div>
+
+      <aside class="card-right">
+        <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+          <div>
+            <label>Preview</label>
+            <div class="username" id="preview">—</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn" id="copyPreview">Copy</button>
+            <button class="btn" id="favPreview">❤</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="box">
+          <label>Favorites</label>
+          <div id="favs" style="margin-top:10px;display:grid;gap:8px"></div>
+        </div>
+
+        <footer>
+          Tip: Try different styles and toggle symbols for fun combinations.
+        </footer>
+      </aside>
+    </div>
+  </div>
+
+<script>
+  // word banks
+  const adjectives = ["tiny","fluffy","silent","brave","icy","neon","golden","rusty","lucky","sly","cuddly","cosmic","pixel","shadow","vivid","fuzzy","glowy"]
+  const nouns = ["fox","ninja","sprite","dragon","byte","pixel","ghost","knight","wizard","orbit","rocket","gamer","rider","cloud","tiger","echo","monkey"]
+  const gamers = ["frag","noob","pro","clutch","sniper","rush","frag","ace","pwn"]
+  const edgy = ["void","hex","vex","grim","raven","nihil","bane","crypt","rifts"]
+  const cute = ["bunny","puff","momo","kiki","panda","peach","muffin","boba","zap"]
+
+  const qs = id => document.getElementById(id)
+  const resultsEl = qs('results')
+  const preview = qs('preview')
+  const favsEl = qs('favs')
+
+  function rand(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+  function randomInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min }
+
+  function makeOne(style,len,opts){
+    let base=''
+    if(style==='cute') base = rand(cute) + (opts.underscore ? '_' : '') + rand(nouns)
+    else if(style==='gamer') base = rand(gamers) + rand(nouns)
+    else if(style==='edgy') base = rand(edgy) + (opts.underscore ? '_' : '') + rand(nouns)
+    else if(style==='clean') base = rand(adjectives) + (opts.underscore ? '_' : '') + rand(nouns)
+    else base = rand(adjectives) + rand(nouns)
+
+    // change case randomly for flavor
+    if(Math.random()>0.6) base = base.charAt(0).toUpperCase()+base.slice(1)
+
+    if(opts.numbers) base += String(randomInt(0,999))
+    if(opts.symbols) base += (['!','*','-','~','_','.'][Math.floor(Math.random()*6)])
+
+    // trim/pad to length
+    if(base.length>len) base = base.slice(0,len)
+    while(base.length < len){ base += Math.random()>0.5?rand(['x','z','y','1','7','_']) : rand(nouns).slice(0,1) }
+    return base
+  }
+
+  function generate(){
+    const style = qs('style').value
+    const qty = Math.max(1, Math.min(20, parseInt(qs('qty').value)||6))
+    const len = parseInt(qs('len').value)
+    const opts = {numbers:qs('numbers').checked, symbols:qs('symbols').checked, underscore:qs('underscore').checked}
+
+    resultsEl.innerHTML = ''
+    const set = new Set()
+    while(set.size < qty){ set.add(makeOne(style,len,opts)) }
+    set.forEach(u=>{
+      const el = document.createElement('div'); el.className='pill';
+      el.innerHTML = `<div style="font-family:monospace">${u}</div><div style="display:flex;gap:6px"><button class='btn' data-copy>Copy</button><button class='btn' data-fav>❤</button></div>`
+      resultsEl.appendChild(el)
+    })
+    attachButtons()
+    preview.textContent = [...set][0] || '—'
+  }
+
+  function attachButtons(){
+    resultsEl.querySelectorAll('[data-copy]').forEach(b=>b.onclick = (e)=>{
+      const username = e.target.closest('.pill').querySelector('div').textContent.trim()
+      navigator.clipboard?.writeText(username)
+      b.textContent='Copied'
+      setTimeout(()=>b.textContent='Copy',900)
+    })
+    resultsEl.querySelectorAll('[data-fav]').forEach(b=>b.onclick = (e)=>{
+      const username = e.target.closest('.pill').querySelector('div').textContent.trim()
+      addFav(username)
+    })
+  }
+
+  function addFav(u){
+    const item = document.createElement('div'); item.className='pill';
+    item.innerHTML = `<div style="font-family:monospace">${u}</div><div style="display:flex;gap:6px"><button class='btn' data-copy>Copy</button><button class='btn' data-del>Delete</button></div>`
+    favsEl.prepend(item)
+    item.querySelector('[data-copy]').onclick = ()=>{navigator.clipboard?.writeText(u)}
+    item.querySelector('[data-del]').onclick = ()=>item.remove()
+  }
+
+  // live preview
+  qs('len').addEventListener('input', e=>{ qs('lenVal').textContent = e.target.value })
+  qs('generate').addEventListener('click', generate)
+  qs('shuffle').addEventListener('click', ()=>{ const nodes = Array.from(resultsEl.children); nodes.sort(()=>Math.random()-0.5); resultsEl.innerHTML=''; nodes.forEach(n=>resultsEl.appendChild(n)) })
+  qs('clear').addEventListener('click', ()=>{ resultsEl.innerHTML=''; preview.textContent='—' })
+  qs('copyPreview').addEventListener('click', ()=>{ navigator.clipboard?.writeText(preview.textContent||'') })
+  qs('favPreview').addEventListener('click', ()=>{ if(preview.textContent && preview.textContent!=='—') addFav(preview.textContent) })
+
+  // generate initial
+  generate()
+</script>
+</body>
+</html>
